@@ -36,9 +36,19 @@ public class ComplaintService {
     public List<Complaint> findComplaintsByCitizenId(Long citizenId) {
         return complaintRepository.findByCitizenId(citizenId);
     }
-    
+
     public Long countTodayComplaints() {
-        return complaintRepository.countTodayComplaints();
+
+        LocalDateTime startOfDay =
+                LocalDateTime.now().toLocalDate().atStartOfDay();
+
+        LocalDateTime endOfDay =
+                startOfDay.plusDays(1);
+
+        return complaintRepository.countTodayComplaints(
+                startOfDay,
+                endOfDay
+        );
     }
     
     public List<Object[]> countComplaintsGroupedByStatus() {

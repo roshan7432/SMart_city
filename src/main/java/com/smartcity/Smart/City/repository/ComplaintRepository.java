@@ -60,9 +60,13 @@ public interface ComplaintRepository extends JpaRepository<Complaint, Long> {
 
 
     @Query("""
-        SELECT COUNT(c)
-        FROM Complaint c
-        WHERE DATE(c.createdAt) = CURRENT_DATE
-    """)
-    Long countTodayComplaints();
+    SELECT COUNT(c)
+    FROM Complaint c
+    WHERE c.createdAt >= :startOfDay
+    AND c.createdAt < :endOfDay
+""")
+    Long countTodayComplaints(
+            @Param("startOfDay") LocalDateTime startOfDay,
+            @Param("endOfDay") LocalDateTime endOfDay
+    );
 }
